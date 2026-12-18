@@ -5,6 +5,38 @@
 **Project:** Map My World  
 **Date:** December 2026
 
+## RTAB-Map Database Download
+
+The complete RTAB-Map database is available through GitHub Releases due to its large file size.
+
+**[Download rtabmap.db (579 MB)](https://github.com/mohammadalbasis/Map-My-World-Udacity/releases/download/v1.0.0/rtabmap.db)**
+
+[View GitHub Release](https://github.com/mohammadalbasis/Map-My-World-Udacity/releases/tag/v1.0.0)
+
+### Instructions for the Reviewer
+
+1. Download the database using the link above.
+2. Create a `database` folder in the project root.
+3. Place `rtabmap.db` inside the database folder.
+4. Open it from the project root using the following command.
+
+```bash
+rtabmap-databaseViewer database/rtabmap.db
+```
+
+### Verified Mapping Results
+
+| Metric | Result |
+|---|---:|
+| Recorded nodes | 1,206 |
+| Global loop closures | 91 |
+| Local spatial closures | 102 |
+| Robot trajectory | 142.944 m |
+| Map resolution | 0.05 m |
+| Database integrity | Verified |
+
+---
+
 ## 1. Project Overview
 
 This project implements Simultaneous Localization and Mapping (SLAM)
