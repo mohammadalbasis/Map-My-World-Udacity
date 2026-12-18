@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+
+  <!-- Keyboard control for RTAB-Mapping -->
+  <node pkg="teleop_twist_keyboard"
+        type="teleop_twist_keyboard.py"
+        name="teleop_keyboard"
+        output="screen"
+        launch-prefix="xterm -e">
+
+    <!-- Linear speed in meters per second -->
+    <param name="speed" value="0.15"/>
+
+    <!-- Angular speed in radians per second -->
+    <param name="turn" value="0.30"/>
+
+    <!-- Stop if keyboard input stops -->
+    <param name="key_timeout" value="0.6"/>
+
+    <!-- Repeat movement commands -->
+    <param name="repeat_rate" value="10.0"/>
+
+    <!-- Connect to robot controller -->
+    <remap from="cmd_vel" to="/cmd_vel"/>
+
+  </node>
+
+</launch>

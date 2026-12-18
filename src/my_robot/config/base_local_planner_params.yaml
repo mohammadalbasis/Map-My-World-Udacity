@@ -1,0 +1,38 @@
+TrajectoryPlannerROS:
+
+  # Linear velocity
+  max_vel_x: 0.30
+  min_vel_x: 0.05
+
+  # Angular velocity
+  max_vel_theta: 0.60
+  min_vel_theta: -0.60
+  min_in_place_vel_theta: 0.20
+
+  # Acceleration limits
+  acc_lim_x: 0.50
+  acc_lim_y: 0.0
+  acc_lim_theta: 1.0
+
+  # Differential drive robot
+  holonomic_robot: false
+
+  # Goal tolerance
+  xy_goal_tolerance: 0.15
+  yaw_goal_tolerance: 0.15
+  latch_xy_goal_tolerance: true
+
+  # Trajectory simulation
+  sim_time: 1.5
+  sim_granularity: 0.025
+  vx_samples: 10
+  vtheta_samples: 20
+
+  # Path selection
+  meter_scoring: true
+  path_distance_bias: 0.6
+  goal_distance_bias: 0.8
+  occdist_scale: 0.02
+
+  # Dynamic Window Approach
+  dwa: true

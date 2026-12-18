@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- Autonomous Navigation -->
+  <node pkg="move_base"
+        type="move_base"
+        name="move_base"
+        respawn="false"
+        output="screen"
+        clear_params="true">
+
+    <!-- Robot communication -->
+    <remap from="scan" to="/scan"/>
+    <remap from="cmd_vel" to="/cmd_vel"/>
+    <remap from="odom" to="/odom"/>
+
+    <!-- Global and Local Planners -->
+    <param name="base_global_planner"
+           value="navfn/NavfnROS"/>
+
+    <param name="base_local_planner"
+           value="base_local_planner/TrajectoryPlannerROS"/>
+
+    <!-- Navigation frequencies -->
+    <param name="controller_frequency" value="10.0"/>
+    <param name="planner_frequency" value="1.0"/>
+
+    <!-- Navigation patience -->
+    <param name="planner_patience" value="5.0"/>
+    <param name="controller_patience" value="10.0"/>
+
+    <!-- Common Costmap Parameters -->
+    <rosparam file="$(find my_robot)/config/costmap_common_params.yaml"
+              command="load" ns="global_costmap"/>
+
+    <rosparam file="$(find my_robot)/config/costmap_common_params.yaml"
+              command="load" ns="local_costmap"/>
+
+    <!-- Global Costmap -->
+    <rosparam file="$(find my_robot)/config/global_costmap_params.yaml"
+              command="load"/>
+
+    <!-- Local Costmap -->
+    <rosparam file="$(find my_robot)/config/local_costmap_params.yaml"
+              command="load"/>
+
+    <!-- Local Planner -->
+    <rosparam file="$(find my_robot)/config/base_local_planner_params.yaml"
+              command="load"/>
+
+  </node>
+
+</launch>
